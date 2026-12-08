@@ -12,7 +12,7 @@ export default function Error({
 
   return (
     <div className="flex items-center justify-center vertical-center">
-      <Card className="w-2/5 mx-auto">
+      <Card className="mx-auto w-full max-w-lg">
         <CardHeader className="flex flex-col items-center justify-center">
           <div className="flex flex-row gap-2 items-center text-secondary">
             <BiSolidError size={30} />
@@ -20,7 +20,7 @@ export default function Error({
           </div>
         </CardHeader>
         <CardBody>
-          <div className="flex justify-center text-danger">
+          <div className="break-words text-center text-danger">
             {error.message}
           </div>
         </CardBody>

@@ -1,15 +1,8 @@
-import { CardHeader, CardBody, Image, Divider } from "@nextui-org/react";
-import React from "react";
-import Editform from "../Editform";
+import { CardHeader, CardBody, Divider } from "@nextui-org/react";
 import { getAuthUserId } from "@/app/actions/authActions";
 import { getDogByUserId, getDogPhotosByUserId } from "@/app/actions/dogActions";
-import StarButton from "@/components/StarButton";
-import DeleteButton from "@/components/DeleteButton";
-import ImageUploadButton from "@/components/ImageUploadButton";
 import DogPhotoUpload from "./DogPhotoUpload";
-import DogImage from "@/components/DogImage";
 import DogPhotos from "@/components/DogPhotos";
-import CardInnerWrapper from "@/components/CardInnerWrapper";
 
 export default async function EditPhotosPage() {
   const userId = (await getAuthUserId()) as string;
@@ -17,8 +10,8 @@ export default async function EditPhotosPage() {
   const photos = await getDogPhotosByUserId(userId);
   return (
     <>
-      <CardHeader className="flex flex-row justify-between items-center">
-        <div className="text-2xl font-semibold test-secondary">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+        <div className="text-xl font-semibold text-secondary sm:text-2xl">
           Edit Profile
         </div>
         <DogPhotoUpload />

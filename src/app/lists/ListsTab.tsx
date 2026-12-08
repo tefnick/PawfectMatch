@@ -34,21 +34,28 @@ export default function ListsTab({ dogs, likeIds }: Props) {
   }
 
   return (
-    <div className="flex w-full flex-col mt-10 gap-5 relative">
-      {isPending && (
-        <Spinner color={"secondary"} className={"absolute left-[415px]"} />
-      )}
+    <div className="mt-5 min-w-0 sm:mt-10">
       <Tabs
         aria-label="Like tabs"
         items={tabs}
         color="secondary"
-        onSelectionChange={(key) => handleTabChange(key)}
+        defaultSelectedKey={searchParams.get("type") || "source"}
+        classNames={{
+          base: "max-w-full",
+          tabList: "grid w-full grid-cols-3 gap-1 sm:w-auto sm:gap-2",
+          tab: "h-full min-h-11 px-1 sm:px-3",
+          tabContent: "whitespace-normal text-center text-xs leading-snug sm:text-sm",
+          panel: "px-0",
+        }}
+        onSelectionChange={handleTabChange}
       >
         {(item) => (
           <Tab key={item.id} title={item.label}>
             <>
-              {dogs.length > 0 && !isPending ? (
-                <div className="mt-10 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8">
+              {isPending ? (
+                <Spinner color="secondary" className="mt-4" aria-label="Loading dogs" />
+              ) : dogs.length > 0 ? (
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-6 sm:mt-6">
                   {dogs.map((dog) => (
                     <DogCard key={dog.id} dog={dog} likeIds={likeIds} />
                   ))}

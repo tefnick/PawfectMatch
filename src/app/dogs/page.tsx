@@ -16,22 +16,19 @@ export default async function DogsPage({
 
   return (
     <>
-      {!dogs || dogs.length === 0 ? (
+      {dogs.length === 0 ? (
         <EmptyState
           customText="There are no results for this filter"
           customBodyText="Please select a different filter"
         />
       ) : (
-        <>
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8">
-            {dogs &&
-              dogs.map((dog) => (
-                <DogCard key={dog.id} dog={dog} likeIds={likeIds} />
-              ))}
-          </div>
-          <PaginationComponent totalCount={totalCount} />
-        </>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-6">
+          {dogs.map((dog) => (
+            <DogCard key={dog.id} dog={dog} likeIds={likeIds} />
+          ))}
+        </div>
       )}
+      <PaginationComponent totalCount={totalCount} />
     </>
   );
 }

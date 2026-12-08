@@ -77,7 +77,7 @@ export default function Editform({ dog }: Props) {
         errorMessage={errors.description?.message}
         minRows={6}
       />
-      <div className='flex flex-row gap-3'>
+      <div className='grid gap-3 sm:grid-cols-2'>
         <Input
           label="City"
           variant="bordered"
@@ -104,7 +104,7 @@ export default function Editform({ dog }: Props) {
 
       <Button
         type="submit"
-        className='flex self-end'
+        className='min-h-11 sm:self-end'
         variant='solid'
         isDisabled={!isValid || !isDirty}
         isLoading={isSubmitting}

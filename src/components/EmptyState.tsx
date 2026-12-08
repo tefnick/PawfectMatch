@@ -9,9 +9,9 @@ export default function EmptyState({
   customBodyText?: string;
 }) {
   return (
-    <div className="flex justify-center items-center mt-20">
+    <div className="flex justify-center items-center mt-8 sm:mt-12">
       <Card className="shadow-lg">
-        <CardHeader className="text-3xl text-secondary px-4">
+        <CardHeader className="justify-center px-4 text-center text-xl text-secondary sm:text-2xl">
           {customText}
         </CardHeader>
         {customBodyText && (

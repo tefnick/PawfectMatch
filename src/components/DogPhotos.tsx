@@ -8,7 +8,6 @@ import { Photo } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import { deleteImage, setMainImage } from "@/app/actions/userActions";
 import { toast } from "react-toastify";
-import { unknown } from "zod";
 import EmptyState from "@/components/EmptyState";
 
 type Props = {
@@ -61,16 +60,20 @@ export default function DogPhotos({ photos, editing, mainImageUrl }: Props) {
           customBodyText="Good Job! How about a nap?"
         />
       )}
-      <div className="grid grid-cols-5 gap-3 p-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
         {photos &&
           photos.map((photo) => (
             <div key={photo.id} className="relative">
               <DogImage photo={photo} />
               {editing && (
                 <>
-                  <div
+                  <button
+                    type="button"
                     onClick={() => onSetMain(photo)}
-                    className="absolute top-3 left-3 z-50"
+                    aria-label="Set as profile photo"
+                    aria-pressed={photo.url === mainImageUrl}
+                    disabled={loading.isLoading}
+                    className="absolute left-1 top-1 z-20 grid size-11 place-items-center rounded-lg bg-white/90 hover:bg-white"
                   >
                     <StarButton
                       selected={photo.url === mainImageUrl}
@@ -80,10 +83,13 @@ export default function DogPhotos({ photos, editing, mainImageUrl }: Props) {
                         loading.id === photo.id
                       }
                     />
-                  </div>
-                  <div
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => onDelete(photo)}
-                    className="absolute top-3 right-3 z-50"
+                    aria-label="Delete photo"
+                    disabled={photo.url === mainImageUrl || loading.isLoading}
+                    className="absolute right-1 top-1 z-20 grid size-11 place-items-center rounded-lg bg-white/90 hover:bg-white disabled:opacity-50"
                   >
                     <DeleteButton
                       loading={
@@ -92,7 +98,7 @@ export default function DogPhotos({ photos, editing, mainImageUrl }: Props) {
                         loading.id === photo.id
                       }
                     />
-                  </div>
+                  </button>
                 </>
               )}
             </div>

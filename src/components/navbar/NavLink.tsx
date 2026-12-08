@@ -1,10 +1,8 @@
 "use client";
 
 import useMessageStore from "@/app/hooks/useMessageStore";
-import { NavbarItem } from "@nextui-org/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React from "react";
 
 type NavLinkProps = {
   href: string;
@@ -14,15 +12,18 @@ type NavLinkProps = {
 export default function NavLink({ href, label }: NavLinkProps) {
   const pathname = usePathname();
   const unreadCount = useMessageStore((state) => state.unreadCount);
+  const isActive = pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <>
-      <NavbarItem isActive={pathname === href} as={Link} href={href}>
-        <span>{label}</span>
-        {href === "/messages" && unreadCount > 0 && (
-          <span className="ml-1">({unreadCount})</span> //TODO: figure out NAN error
-        )}
-      </NavbarItem>
-    </>
+    <li>
+      <Link
+        href={href}
+        aria-current={isActive ? "page" : undefined}
+        className="flex min-h-11 items-center gap-1 rounded-md px-2 font-semibold text-gray-900 hover:bg-black/10 aria-[current=page]:bg-black/10 lg:text-xl lg:uppercase"
+      >
+        {label}
+        {href === "/messages" && unreadCount > 0 && <span>({unreadCount})</span>}
+      </Link>
+    </li>
   );
 }

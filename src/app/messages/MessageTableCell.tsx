@@ -25,24 +25,27 @@ export default function MessageTableCell({
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   const footerButtons: ButtonProps[] = [
-    { color: "default", onClick: onClose, children: "Cancel" },
-    { color: "secondary", onClick: onClose, children: "Confirm" },
+    { color: "default", onPress: onClose, children: "Cancel" },
+    {
+      color: "danger",
+      onPress: () => {
+        onClose();
+        deleteMessage(item);
+      },
+      children: "Delete",
+    },
   ];
-
-  const onConfirmDeleteMessage = () => {
-    deleteMessage(item);
-  };
 
   switch (columnKey) {
     case "recipientName":
     case "senderName":
       return (
-        <div className="flex items-center gap-2 cursor-pointer">
+        <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
           <PresenceAvatar
             userId={isOutbox ? item.recipientId : item.senderId}
             src={isOutbox ? item.recipientImage : item.senderImage}
           />
-          <span>{cellValue}</span>
+          <span className="min-w-0">{cellValue || "Deleted account"}</span>
         </div>
       );
     case "text":
@@ -55,7 +58,9 @@ export default function MessageTableCell({
           <Button
             isIconOnly
             variant="light"
-            onClick={() => onOpen()}
+            onPress={onOpen}
+            aria-label="Delete message"
+            className="size-11 min-w-11 shrink-0"
             isLoading={isDeleting}
           >
             <AiFillDelete size={24} className="text-danger" />

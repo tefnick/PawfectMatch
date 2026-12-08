@@ -61,9 +61,9 @@ export default function RegisterForm() {
   }
 
   return (
-    <Card className='w-2/5 mx-auto'>
+    <Card className='mx-auto w-full max-w-lg p-2 sm:p-4'>
 			<CardHeader className='flex flex-col items-center justify-center'>
-				<div className='flex flex-col gap-2 items-center text-primary'>
+				<div className='flex flex-col gap-2 items-center text-center text-primary'>
 					<div className='flex flex-row items-center gap-3'>
 						<GiPadlock size={30} />
 						<h1 className='text-3xl font-semibold'>Register</h1>
@@ -81,7 +81,7 @@ export default function RegisterForm() {
 									{errors.root.serverError.message}
 								</p>
 							)}
-							<div className='flex flex-row items-center gap-6'>
+							<div className='flex items-center gap-3 sm:gap-6'>
 								{activeStep !== 0 && (
 									<Button onClick={onBack} fullWidth>
 										Back

@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 export default function ClientSession() {
   const session = useSession();
   return (
-    <div className="bg-blue-50 p-10 rounded-xl shadow-lg w-1/2 overflow-auto">
+    <div className="min-w-0 overflow-auto rounded-xl bg-blue-50 p-4 shadow-lg sm:p-8">
       <h3 className="text-3xl font-bold">Client session data:</h3>
       {session ? (
         <div>

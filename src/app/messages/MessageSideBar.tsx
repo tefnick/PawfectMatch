@@ -1,49 +1,40 @@
 "use client";
 
-import { Chip } from '@nextui-org/react'
-import clsx from 'clsx'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import React, { useState } from 'react'
-import { GoInbox } from 'react-icons/go'
-import { MdOutlineOutbox } from 'react-icons/md'
-import useMessageStore from '../hooks/useMessageStore';
+import { Chip } from "@nextui-org/react";
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
+import { GoInbox } from "react-icons/go";
+import { MdOutlineOutbox } from "react-icons/md";
+import useMessageStore from "../hooks/useMessageStore";
+
+const items = [
+  { key: "inbox", label: "Inbox", icon: GoInbox },
+  { key: "outbox", label: "Outbox", icon: MdOutlineOutbox },
+];
 
 export default function MessageSideBar() {
-  const unreadCount = useMessageStore(state => state.unreadCount);
-  const searchParams = useSearchParams()
-  const pathname = usePathname()
-  const router = useRouter()
-  const [selected, setSelected] = useState<string>(searchParams.get('container') || 'inbox');
-  const items = [
-    { key: 'inbox', label: 'Inbox', icon: GoInbox, chip: true },
-    { key: 'outbox', label: 'Outbox', icon: MdOutlineOutbox, chip: false },
-
-  ]
-
-  function handleSelect(key: string) {
-    setSelected(key)
-    const params = new URLSearchParams()
-    params.set('container', key)
-    router.replace(`${pathname}?${params}`)
-  }
+  const unreadCount = useMessageStore((state) => state.unreadCount);
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const selected = searchParams.get("container") === "outbox" ? "outbox" : "inbox";
 
   return (
-    <div className='flex flex-col shadow-md rounded-lg cursor-pointer'>
-      {items.map(({key, icon: Icon, label, chip}) => (  
-        <div key={key}
-          className={clsx('flex flex-row items-center rounded-t-lg gap-2 p-3', {
-              'text-secondary font-semibold': selected === key,
-              'text-black hover:text-secondary/70': selected !== key, 
-          })}
-          onClick={() => handleSelect(key)}
+    <nav aria-label="Message folders" className="grid grid-cols-2 gap-1 rounded-lg p-1 shadow-md lg:grid-cols-1">
+      {items.map(({ key, icon: Icon, label }) => (
+        <Link
+          key={key}
+          href={`${pathname}?container=${key}`}
+          replace
+          aria-current={selected === key ? "page" : undefined}
+          className="flex min-h-11 items-center gap-2 rounded-md px-2 text-sm hover:bg-default-100 aria-[current=page]:bg-secondary-100 aria-[current=page]:font-semibold sm:px-3 sm:text-base"
         >
-          <Icon size={24} />
-          <div className="flex justify-between flex-grow">
-            <span>{label}</span>
-            {chip && <Chip>{unreadCount}</Chip>}
-          </div>
-        </div>
+          <Icon aria-hidden="true" className="size-5 shrink-0" />
+          <span>{label}</span>
+          {key === "inbox" && unreadCount > 0 && (
+            <Chip size="sm" className="ml-auto">{unreadCount}</Chip>
+          )}
+        </Link>
       ))}
-    </div>
-  )
+    </nav>
+  );
 }

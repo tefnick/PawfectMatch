@@ -24,15 +24,9 @@ export default async function Layout({ children }: {children: ReactNode }) {
   ];
 
   return (
-    <div className='grid grid-cols-12 gap-5 h-[80vh]'>
-      <div className='col-span-3'>
-        <DogSideBar dog={dog} navLinks={navLinks}/>
-      </div>
-      <div className='col-span-9'>
-        <Card className='w-full mt-10 h-[80vh]'>
-          {children}
-        </Card>
-      </div>
+    <div className="mt-4 grid items-start gap-4 sm:mt-8 lg:grid-cols-[minmax(14rem,1fr)_minmax(0,3fr)] lg:gap-5">
+      <DogSideBar dog={dog} navLinks={navLinks} />
+      <Card className="min-w-0">{children}</Card>
     </div>
   )
 }

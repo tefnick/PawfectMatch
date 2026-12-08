@@ -3,12 +3,19 @@
 @tailwind utilities;
 
 @layer components {
-  .vertical-center { 
-    height: calc(100vh - 214px)
+  .vertical-center {
+    @apply min-h-[calc(100svh-8rem)] py-6 sm:py-10;
   }
 
   .page-size-box {
-    @apply cursor-pointer border-2 hover:bg-gray-100 flex items-center 
-    justify-center rounded-lg shadow-sm min-w-[36px] w-9 h-9 text-sm
+    @apply flex size-11 cursor-pointer items-center justify-center rounded-lg
+    border-2 text-sm shadow-sm hover:bg-gray-100;
+  }
+}
+
+@media (pointer: coarse) {
+  input[data-slot="input"],
+  textarea[data-slot="input"] {
+    font-size: 1rem;
   }
 }

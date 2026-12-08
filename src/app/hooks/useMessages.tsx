@@ -1,10 +1,10 @@
 import { MessageDTO } from "@/types";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState, useCallback, useEffect, useRef } from "react";
-import { Key } from "readline";
+import { useState, useCallback, useEffect, useRef, type Key } from "react";
 import { deleteMessage, getMessagesByContainer } from "../actions/messageActions";
 import useMessageStore from "./useMessageStore";
 import { useShallow } from "zustand/shallow";
+import { toast } from "react-toastify";
 
 export const useMessages = (initialMessages: MessageDTO[], nextCursor?: string) => {
   const cursorRef = useRef(nextCursor);
@@ -52,24 +52,35 @@ export const useMessages = (initialMessages: MessageDTO[], nextCursor?: string) 
     { key: 'actions', label: 'actions' },
   ]
 
+  const getChatHref = (message: MessageDTO) => {
+    const userId = isOutbox ? message.recipientId : message.senderId;
+    return userId ? `/dogs/${userId}/chat` : null;
+  }
+
   const handleRowSelect = (key: Key) => {
-    const message = initialMessages.find(m => m.id === key);
-    const url = isOutbox ? `/dogs/${message?.recipientId}` : `/dogs/${message?.senderId}`;
-    router.push(url + '/chat');
+    const message = messages.find(m => m.id === key);
+    const href = message && getChatHref(message);
+    if (href) router.push(href);
   }
 
   const handleDeleteMessage = useCallback(async (message: MessageDTO) => {
     setIsDeleting({id: message.id, loading: true})
-    await deleteMessage(message.id, isOutbox);
-    remove(message.id)
-    if (!message.dateRead && !isOutbox) updateUnreadCount(-1);
-    setIsDeleting({id: '', loading: false})
+    try {
+      await deleteMessage(message.id, isOutbox);
+      remove(message.id);
+      if (!message.dateRead && !isOutbox) updateUnreadCount(-1);
+    } catch {
+      toast.error("Unable to delete the message");
+    } finally {
+      setIsDeleting({ id: "", loading: false });
+    }
   }, [isOutbox, remove, updateUnreadCount]);
 
   return {
     isOutbox,
     columns,
     deleteMessage: handleDeleteMessage,
+    getChatHref,
     selectRow: handleRowSelect,
     isDeleting,
     messages,

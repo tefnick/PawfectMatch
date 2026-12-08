@@ -18,7 +18,8 @@ export default function UserMenu({ userInfo }: Props) {
         <Avatar 
           isBordered
           as='button'
-          className='transition-transform'
+          className='size-11 transition-transform'
+          aria-label='Account menu'
           color='secondary'
           name={userInfo?.name || 'user avatar'}
           size='sm'

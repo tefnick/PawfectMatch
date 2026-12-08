@@ -21,8 +21,10 @@ export default function ChatForm() {
     })
 
   useEffect(() => {
-    setFocus("text");
-  },[setFocus])
+    if (window.matchMedia("(pointer: fine)").matches) {
+      setFocus("text", { shouldSelect: false });
+    }
+  }, [setFocus]);
 
   const onSubmit = async (data: MessageSchema) => {
     const result = await createMessage(params.userId, data);
@@ -43,6 +45,7 @@ export default function ChatForm() {
       <div className="flex items-center gap-2">
         <Input
           fullWidth
+          aria-label='Message'
           placeholder='Type your message...'
           variant='faded'
           {...register("text")}
@@ -53,6 +56,8 @@ export default function ChatForm() {
         <Button
           type="submit"
           isIconOnly
+          aria-label="Send message"
+          className="size-11 min-w-11 shrink-0"
           color='secondary'
           radius='full'
           isLoading={isSubmitting}
