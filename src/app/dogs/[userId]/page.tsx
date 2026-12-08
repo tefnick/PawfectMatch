@@ -15,7 +15,7 @@ export default async function DogDetailedPage({ params }: {params: {userId: stri
     <>
       <CardInnerWrapper 
         header="Profile" 
-        body={<div>{dog.description}</div>}
+        body={<div className="whitespace-pre-wrap [overflow-wrap:anywhere]">{dog.description}</div>}
       />
     </>
   )

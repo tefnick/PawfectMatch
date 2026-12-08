@@ -7,9 +7,9 @@ import React from "react";
 export default async function Home() {
   const session = await auth();
   return (
-    <div className="flex flex-col justify-center items-center mt-20 gap-6 text-primary">
-      <IoPaw size={100} />
-      <h1 className={"text-4xl font-bold"}>Welcome to Pawfect Match</h1>
+    <div className="flex flex-col items-center gap-5 pt-12 text-center text-primary sm:gap-6 sm:pt-20">
+      <IoPaw aria-hidden="true" className="size-20 sm:size-24" />
+      <h1 className="text-3xl font-bold sm:text-4xl">Welcome to Pawfect Match</h1>
       {session ? (
         <Button
           as={Link}
@@ -21,7 +21,7 @@ export default async function Home() {
           Continue
         </Button>
       ) : (
-        <div className={"flex flex-row gap-4"}>
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
           <Button as={Link} href="/login" size={"lg"} variant="bordered">
             Sign in
           </Button>

@@ -42,39 +42,48 @@ export default function DogImage({ photo }: Props) {
   };
 
   return (
-    <div className="cursor-pointer" onClick={onOpen}>
-      {photo?.publicId ? (
-        <CldImage
-          alt="Image of dog"
-          src={photo.publicId}
-          width={300}
-          height={300}
-          crop="fill"
-          gravity="faces"
-          className={clsx("rounded-2xl", {
-            "opacity-40": !photo.isApproved && role !== "ADMIN",
-          })}
-          priority
-        />
-      ) : (
-        <Image
-          width={220}
-          height={220}
-          src={photo?.url || "/images/user.png"}
-          alt="Image of user"
-        />
-      )}
-      {!photo?.isApproved && role !== "ADMIN" && (
-        <div className="absolute bottom-2 w-full bg-slate-200 p-1">
-          <div className="flex justify-center text-danger font-semibold">
+    <div>
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label="View photo"
+        className="relative block w-full overflow-hidden rounded-xl"
+      >
+        {photo.publicId ? (
+          <CldImage
+            alt=""
+            src={photo.publicId}
+            width={300}
+            height={300}
+            crop="fill"
+            gravity="faces"
+            className={clsx("aspect-square w-full object-cover", {
+              "opacity-40": !photo.isApproved && role !== "ADMIN",
+            })}
+          />
+        ) : (
+          <Image
+            width={220}
+            src={photo.url || "/images/user.png"}
+            alt=""
+            classNames={{
+              wrapper: "w-full !max-w-none",
+              img: "aspect-square w-full object-cover",
+            }}
+          />
+        )}
+        {!photo.isApproved && role !== "ADMIN" && (
+          <span className="absolute inset-x-0 bottom-0 z-10 bg-slate-200 p-1 text-center text-xs font-semibold text-danger sm:text-sm">
             Awaiting approval
-          </div>
-        </div>
-      )}
+          </span>
+        )}
+      </button>
       {role === "ADMIN" && (
         <div className="flex flex-row gap-2 mt-2">
           <Button
-            onClick={() => approve(photo.id)}
+            onPress={() => approve(photo.id)}
+            aria-label="Approve photo"
+            className="min-h-11 min-w-0 px-1"
             color="success"
             variant="bordered"
             fullWidth
@@ -82,7 +91,9 @@ export default function DogImage({ photo }: Props) {
             <ImCheckmark size={20} />
           </Button>
           <Button
-            onClick={() => reject(photo)}
+            onPress={() => reject(photo)}
+            aria-label="Reject photo"
+            className="min-h-11 min-w-0 px-1"
             color="danger"
             variant="bordered"
             fullWidth
@@ -105,7 +116,7 @@ export default function DogImage({ photo }: Props) {
                 height={300}
                 crop="fill"
                 gravity="faces"
-                className={clsx("rounded-2xl", {
+                className={clsx("mx-auto max-h-[75dvh] w-full object-contain", {
                   "opacity-40": !photo.isApproved && role !== "ADMIN",
                 })}
                 priority
@@ -113,9 +124,9 @@ export default function DogImage({ photo }: Props) {
             ) : (
               <Image
                 width={750}
-                height={750}
                 src={photo?.url || "/images/user.png"}
                 alt="Image of user"
+                className="max-h-[75dvh] w-full object-contain"
               />
             )}
           </>

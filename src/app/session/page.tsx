@@ -4,8 +4,8 @@ import ClientSession from "@/components/ClientSession";
 export default async function SessionPage() {
   const session = await auth();
   return (
-    <div className="flex flex-row justify-around mt-20 gap-6">
-      <div className="bg-green-50 p-10 rounded-xl shadow-lg w-1/2 overflow-auto">
+    <div className="mt-6 grid gap-4 sm:mt-10 lg:grid-cols-2">
+      <div className="min-w-0 overflow-auto rounded-xl bg-green-50 p-4 shadow-lg sm:p-8">
         <h3 className="text-3xl font-bold">Server session data:</h3>
         {session ? (
           <div>

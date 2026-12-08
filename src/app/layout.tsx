@@ -22,7 +22,7 @@ export default async function RootLayout({
       <body>
         <Providers userId={userId} profileComplete={profileComplete}>
           <TopNav />
-          <main className="container mx-auto">{children}</main>
+          <main className="container mx-auto px-4 pb-6 sm:px-6">{children}</main>
         </Providers>
       </body>
     </html>

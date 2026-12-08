@@ -17,13 +17,12 @@ export default async function ChatPage({ params }: { params: { userId: string } 
       <CardInnerWrapper
         header='Chat'
         body={
-          <div>
-            <MessageList 
-              initialMessages={messages} 
-              currentUserId={currentUserId} 
-              chatId={chatId}
-            />
-          </div>
+          <MessageList
+            key={chatId}
+            initialMessages={messages}
+            currentUserId={currentUserId}
+            chatId={chatId}
+          />
         }
         footer={
           <ChatForm />

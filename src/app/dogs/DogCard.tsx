@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Dog } from "@prisma/client";
-import { Card, CardFooter, Image } from "@nextui-org/react";
+import { Card, Image } from "@nextui-org/react";
 import Link from "next/link";
 import { calculateAge, transformImageUrl } from "@/lib/util";
 import LikeButton from "@/components/LikeButton";
@@ -30,44 +30,37 @@ export default function DogCard({ dog, likeIds }: Props) {
     }
   }
 
-  function preventLinkAction(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation(); // prevents the click into the Dog's profile
-  }
-
   return (
-    <Card fullWidth as={Link} href={`/dogs/${dog.userId}`} isPressable>
-      <Image
-        isZoomed
-        alt={dog.name}
-        width={300}
-        src={transformImageUrl(dog.image) || "images/user.png"}
-        className="aspect-square object-cover"
-      />
-
-      {/* Like Button */}
-      <div onClick={preventLinkAction}>
-        <div className="absolute top-3 right-3 z-50">
-          <LikeButton
-            loading={loading}
-            toggleLike={toggleLike}
-            hasLiked={hasLiked}
-          />
-        </div>
-        <div className="absolute top-2 left-3 z-50">
-          <PresenceDot dog={dog} />
-        </div>
-      </div>
-
-      <CardFooter className="flex justify-start bg-black overflow-hidden absolute bottom-0 z-10 bg-dark-gradient">
-        <div className="flex flex-col text-white ">
+    <Card className="relative min-w-0" fullWidth>
+      <Link
+        href={`/dogs/${dog.userId}`}
+        className="block h-full rounded-xl focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-focus"
+      >
+        <Image
+          isZoomed
+          alt=""
+          width={300}
+          src={transformImageUrl(dog.image) || "/images/user.png"}
+          classNames={{
+            wrapper: "w-full !max-w-none",
+            img: "aspect-square w-full rounded-b-none object-cover",
+            zoomedWrapper: "rounded-b-none",
+          }}
+        />
+        <div className="flex flex-col p-2.5 text-sm [overflow-wrap:anywhere] sm:p-3">
           <span className="font-semibold">
             {dog.name}, {calculateAge(dog.dateOfBirth) || "Unknown Age"}
           </span>
-          <span className="font-semibold">{dog.breed}</span>
-          <span className="text-sm">{dog.city}</span>
+          <span>{dog.breed}</span>
+          <span className="text-default-600">{dog.city}</span>
         </div>
-      </CardFooter>
+      </Link>
+      <div className="absolute left-2 top-2 z-20">
+        <PresenceDot dog={dog} />
+      </div>
+      <div className="absolute right-1 top-1 z-20">
+        <LikeButton loading={loading} toggleLike={toggleLike} hasLiked={hasLiked} />
+      </div>
     </Card>
   );
 }

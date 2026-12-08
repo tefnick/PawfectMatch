@@ -32,10 +32,12 @@ export default function AppModal({
     <Modal
       isOpen={isOpen}
       onClose={handleClose}
-      placement="top-center"
+      placement="center"
+      scrollBehavior="inside"
+      aria-label={imageModal ? "Photo preview" : undefined}
       classNames={{
-        base: `${imageModal ? "border-2 border-white" : ""}`,
-        body: `${imageModal ? "p-0" : ""}`,
+        base: imageModal ? "border-2 border-white" : undefined,
+        body: imageModal ? "p-0" : undefined,
       }}
       motionProps={{
         variants: {
@@ -46,7 +48,7 @@ export default function AppModal({
     >
       <ModalContent>
         {!imageModal && (
-          <ModalHeader className="flex flex-colgap-1">{header}</ModalHeader>
+          <ModalHeader>{header}</ModalHeader>
         )}
         <ModalBody>{body}</ModalBody>
         {!imageModal && (

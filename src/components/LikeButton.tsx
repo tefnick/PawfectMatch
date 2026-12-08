@@ -1,10 +1,7 @@
 "use client";
 
-import { toggleLikeDog } from "@/app/actions/likeActions";
-import { useRouter } from "next/navigation";
-import React from "react";
+import { Button } from "@nextui-org/react";
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
-import { PiSpinnerGap } from "react-icons/pi";
 
 type Props = {
   hasLiked: boolean;
@@ -14,24 +11,20 @@ type Props = {
 
 export default function LikeButton({ hasLiked, loading, toggleLike }: Props) {
   return (
-    <>
-      {!loading ? (
-        <div
-          onClick={toggleLike}
-          className="relative hover:opacity-80 transition cursor-pointer"
-        >
-          <AiOutlineHeart
-            size={28}
-            className="fill-white absolute -top-[2px] -right-[2px]"
-          />
-          <AiFillHeart
-            size={24}
-            className={hasLiked ? "fill-rose-500" : "fill-nuetral-500/70"}
-          />
-        </div>
+    <Button
+      isIconOnly
+      isLoading={loading}
+      onPress={toggleLike}
+      aria-label="Like dog"
+      aria-pressed={hasLiked}
+      className="size-11 min-w-11 bg-white/95"
+      radius="full"
+    >
+      {hasLiked ? (
+        <AiFillHeart aria-hidden="true" className="size-6 text-rose-600" />
       ) : (
-        <PiSpinnerGap size={32} className={"fill-white animate-spin"} />
+        <AiOutlineHeart aria-hidden="true" className="size-6 text-gray-700" />
       )}
-    </>
+    </Button>
   );
 }
